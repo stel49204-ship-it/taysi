@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taysi профиль — продавец и скупщик</title>
+<style>
+:root{
+  --bg:#0a0a0f; --card:#15151d; --card2:#1c1c27; --line:#2a2a38; --text:#f5f3ee; --muted:#9a97a8;
+  --orange:#ff7a1a; --amber:#ffc93c; --teal:#2dd4c8; --pink:#ff4d8d; --lime:#a3e635; --purple:#a78bfa;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',Arial,sans-serif;line-height:1.6}
+.topbar{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;background:rgba(10,10,15,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font-size:1.4rem;font-weight:800}
+.logo span{color:var(--orange)}
+.lockbtn{cursor:pointer;font-size:1.3rem;opacity:.55;transition:.2s}
+.lockbtn:hover{opacity:1}
+.wrap{max-width:1000px;margin:0 auto;padding:0 5vw}
+.hero{position:relative;overflow:hidden;padding:64px 0 48px}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.35;pointer-events:none}
+.b1{width:340px;height:340px;background:var(--orange);top:-120px;right:-80px}
+.b2{width:300px;height:300px;background:var(--purple);top:40px;left:-120px}
+.b3{width:260px;height:260px;background:var(--teal);bottom:-140px;right:20%}
+h1.big{font-size:clamp(2.2rem,6vw,3.6rem);font-weight:900;letter-spacing:-.5px}
+h1.big em{font-style:normal;color:var(--orange)}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 8px}
+.badge{padding:7px 16px;border-radius:999px;font-weight:700;font-size:.92rem}
+.bg-orange{background:var(--orange);color:#1a0d00}.bg-teal{background:var(--teal);color:#00201e}
+.bg-pink{background:var(--pink);color:#2b0011}.bg-lime{background:var(--lime);color:#1c2503}
+.bg-purple{background:var(--purple);color:#1e1140}.bg-amber{background:var(--amber);color:#2b1d00}
+.cta-row{display:flex;gap:14px;margin-top:28px;flex-wrap:wrap}
+.cta{flex:1 1 240px;min-width:240px;display:block;text-align:center;padding:20px 28px;border-radius:16px;font-size:1.15rem;font-weight:800;text-decoration:none;color:#fff;border:none;cursor:pointer;transition:.2s;box-shadow:0 8px 28px rgba(0,0,0,.45)}
+.cta:hover{transform:translateY(-3px)}
+.cta-orange{background:linear-gradient(135deg,var(--orange),#ff9d4d)}
+.cta-teal{background:linear-gradient(135deg,var(--teal),#5be9df);color:#00201e}
+.cta-pink{background:linear-gradient(135deg,var(--pink),#ff7ab0)}
+section{padding:56px 0}
+h2{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:800;margin-bottom:20px}
+.accent-orange{color:var(--orange)}.accent-teal{color:var(--teal)}.accent-pink{color:var(--pink)}.accent-lime{color:var(--lime)}.accent-purple{color:var(--purple)}
+.lead{color:var(--muted);font-size:1.06rem;max-width:640px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;counter-reset:st}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;position:relative}
+.step::before{counter-increment:st;content:counter(st);position:absolute;top:-14px;left:22px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#1a0d00}
+.step:nth-child(1)::before{background:var(--orange)}
+.step:nth-child(2)::before{background:var(--amber)}
+.step:nth-child(3)::before{background:var(--lime);color:#1c2503}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-top:26px}
+.stat-tile{border-radius:16px;padding:20px;text-align:center;font-weight:800}
+.stat-tile small{display:block;font-weight:600;opacity:.85;margin-top:4px;font-size:.85rem}
+.carousel{position:relative;overflow:hidden;border-radius:20px}
+.track{display:flex;transition:transform .45s ease}
+.slide{min-width:100%;padding:6px}
+.rev-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px}
+.rev-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.stars{color:var(--amber);font-weight:700;letter-spacing:2px}
+.verified{font-size:.8rem;color:var(--teal);font-weight:700;background:rgba(45,212,200,.12);padding:3px 10px;border-radius:999px}
+.rev-date{margin-left:auto;color:var(--muted);font-size:.8rem}
+.rev-text{color:#d8d5e0}
+.car-nav{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:18px}
+.arrow{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card2);color:var(--text);font-size:1.2rem;cursor:pointer;transition:.2s}
+.arrow:hover{background:var(--orange);color:#1a0d00;border-color:var(--orange)}
+.dots{display:flex;gap:7px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--line);cursor:pointer}
+.dot.on{background:var(--orange)}
+form{display:grid;gap:14px}
+input,select,textarea{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--text);font-size:1rem;font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--orange)}
+label{font-size:.9rem;color:var(--muted);font-weight:600}
+.btn{padding:16px 26px;border-radius:14px;border:none;font-size:1.05rem;font-weight:800;cursor:pointer;transition:.2s;color:#fff}
+.btn:hover{transform:translateY(-2px)}
+.btn-orange{background:linear-gradient(135deg,var(--orange),#ff9d4d)}
+.btn-teal{background:linear-gradient(135deg,var(--teal),#5be9df);color:#00201e}
+.btn-ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+.status{display:inline-block;padding:5px 14px;border-radius:999px;font-size:.85rem;font-weight:700}
+.st-pend{background:rgba(255,201,60,.15);color:var(--amber)}
+.st-ok{background:rgba(163,230,53,.15);color:var(--lime)}
+.st-no{background:rgba(255,77,141,.15);color:var(--pink)}
+.reason{color:var(--muted);font-size:.92rem;margin-top:6px}
+.app-item{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px;background:var(--card2)}
+.admin{position:fixed;inset:0;background:rgba(5,5,10,.96);z-index:100;display:none;overflow:auto;padding:30px 5vw}
+.admin.open{display:block}
+.tabs{display:flex;gap:10px;margin:18px 0;flex-wrap:wrap}
+.tab{padding:10px 20px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--text);cursor:pointer;font-weight:700}
+.tab.on{background:var(--orange);color:#1a0d00;border-color:var(--orange)}
+.msg{padding:12px 16px;border-radius:12px;margin-top:14px;display:none;font-weight:600}
+.msg.ok{display:block;background:rgba(163,230,53,.12);color:var(--lime)}
+.contact-big{display:block;text-align:center;padding:22px;border-radius:16px;background:linear-gradient(135deg,var(--teal),#5be9df);color:#00201e;font-weight:800;font-size:1.2rem;text-decoration:none;transition:.2s}
+.contact-big:hover{transform:translateY(-3px)}
+.warn{margin-top:16px;padding:14px 18px;border-left:3px solid var(--amber);background:rgba(255,201,60,.08);border-radius:0 12px 12px 0;color:var(--muted);font-size:.95rem}
+footer{border-top:1px solid var(--line);padding:30px 5vw;text-align:center;color:var(--muted);font-size:.9rem}
+@media(max-width:640px){.cta{min-width:100%}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="logo" id="logoName">Taysi <span>профиль</span></div>
+  <div class="lockbtn" onclick="openAdmin()" title="Панель создателя">🔒</div>
+</div>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+    <h1 class="big"><span id="brandName">Taysi</span> <em>профиль.</em></h1>
+    <div class="badges">
+      <span class="badge bg-orange" id="badgeDeals">405+ сделок</span>
+      <span class="badge bg-teal" id="badgeReviews">98 отзывов</span>
+      <span class="badge bg-amber" id="badgeRating">4.9 ★ рейтинг</span>
+      <span class="badge bg-lime">100% честность</span>
+      <span class="badge bg-purple">24/7 на связи</span>
+      <span class="badge bg-pink" id="badgeRole">продавец и скупщик</span>
+    </div>
+    <p class="lead" id="tagline">Продаёшь — получаешь сразу. Скуп и продажа без ожиданий, обмана и лишних вопросов.</p>
+    <div class="cta-row">
+      <a class="cta cta-orange" href="#contacts">Связаться</a>
+      <a class="cta cta-teal" href="#reviews">Отзывы</a>
+      <a class="cta cta-pink" href="#coop">Сотрудничество</a>
+    </div>
+  </div>
+
+  <section id="about">
+    <h2>Кто такой <span id="nameAbout">Taysi</span></h2>
+    <div class="card">
+      <p class="lead" id="aboutText">Занимаюсь и продажей, и скупом. Для продавца — мгновенная оплата сразу после проверки. Для покупателя — проверенные позиции по адекватной цене. Продаёшь — получаешь сразу. Покупаешь — получаешь честную цену и гарантию чистоты сделки.</p>
+      <div class="stat-row">
+        <div class="stat-tile bg-orange" style="color:#1a0d00"><span id="stDeals">405+</span><small>сделок</small></div>
+        <div class="stat-tile bg-teal" style="color:#00201e"><span id="stYears">3 года</span><small>на рынке</small></div>
+        <div class="stat-tile bg-pink" style="color:#2b0011"><span id="stRating">4.9 ★</span><small>рейтинг</small></div>
+        <div class="stat-tile bg-lime" style="color:#1c2503">24/7<small>на связи</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>Как проходит <span class="accent-orange">скуп</span></h2>
+    <div class="steps">
+      <div class="step"><strong>Пишете в Telegram</strong><p class="lead">Описываете, что хотите продать или купить. Отвечаю быстро, в любое время.</p></div>
+      <div class="step"><strong>Договариваемся о цене</strong><p class="lead">Честная оценка без занижения. Цена фиксируется до встречи и не меняется.</p></div>
+      <div class="step"><strong>Получаете деньги сразу</strong><p class="lead">Проверка на месте, оплата моментально — наличными или на карту.</p></div>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <h2>Отзывы <span class="accent-teal" id="revCount">(98)</span></h2>
+    <p class="lead">Примеры отзывов — скоро здесь появятся настоящие 🙂</p>
+    <div class="carousel" style="margin-top:22px">
+      <div class="track" id="track"></div>
+    </div>
+    <div class="car-nav">
+      <button class="arrow" onclick="move(-1)">←</button>
+      <div class="dots" id="dots"></div>
+      <button class="arrow" onclick="move(1)">→</button>
+    </div>
+    <div style="margin-top:26px">
+      <button class="btn btn-teal" onclick="toggleForm()">Добавить отзыв</button>
+      <form id="revForm" style="display:none;margin-top:16px" onsubmit="submitReview(event)">
+        <div><label>Оценка</label>
+          <select id="revStars"><option value="5">★★★★★ — 5</option><option value="4">★★★★ — 4</option><option value="3">★★★ — 3</option><option value="2">★★ — 2</option><option value="1">★ — 1</option></select>
+        </div>
+        <div><label>Ваш отзыв</label><textarea id="revText" rows="3" placeholder="Расскажите, как прошла сделка" required></textarea></div>
+        <button class="btn btn-orange" type="submit">Отправить на проверку</button>
+        <div class="msg" id="revMsg"></div>
+      </form>
+    </div>
+  </section>
+
+  <section id="coop">
+    <h2>Сотрудничество <span class="accent-pink">— анкета</span></h2>
+    <p class="lead">Заполните анкету — заявка уйдёт мне на рассмотрение. Ответ: одобрена или нет, и почему.</p>
+    <div class="card" style="margin-top:20px;max-width:640px">
+      <form id="appForm" onsubmit="submitApp(event)">
+        <div><label>Ваше имя / ник</label><input id="apName" required placeholder="Как к вам обращаться"></div>
+        <div><label>Telegram</label><input id="apTg" required placeholder="@username"></div>
+        <div><label>Направление</label>
+          <select id="apDir">
+            <option>Постоянные сделки</option>
+            <option>Опт / крупный объём</option>
+            <option>Реклама и коллаборация</option>
+            <option>Другое</option>
+          </select>
+        </div>
+        <div><label>Описание</label><textarea id="apDesc" rows="4" placeholder="Коротко: что предлагаете / что нужно" required></textarea></div>
+        <button class="btn" style="background:linear-gradient(135deg,var(--pink),#ff7ab0)" type="submit">Отправить заявку</button>
+        <div class="msg" id="apMsg"></div>
+      </form>
+      <div id="myApps" style="margin-top:22px"></div>
+    </div>
+  </section>
+
+  <section id="contacts">
+    <h2>Связаться <span class="accent-orange">со мной</span></h2>
+    <a class="contact-big" id="tgLink" href="https://t.me/Kisvss" target="_blank">Telegram: @Kisvss — написать</a>
+    <div class="warn" id="warnText">⚠️ Единственный контакт — Telegram <b>@Kisvss</b>. Других аккаунтов у меня нет. Не переводите деньги и не отправляйте товар, пока не убедитесь, что общаетесь именно со мной.</div>
+  </section>
+</div>
+
+<footer id="footer">
+  <b id="footName">Taysi</b> · продавец и скупщик · мгновенная оплата и честные сделки<br>
+  Единственный контакт — Telegram @Kisvss
+</footer>
+
+<div class="admin" id="admin">
+  <div style="max-width:860px;margin:0 auto">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2>Панель создателя <span class="accent-orange">🔒</span></h2>
+      <button class="btn btn-ghost" onclick="closeAdmin()">Закрыть ✕</button>
+    </div>
+    <div class="tabs">
+      <button class="tab on" onclick="showTab('mod',this)">Модерация отзывов</button>
+      <button class="tab" onclick="showTab('apps',this)">Заявки</button>
+      <button class="tab" onclick="showTab('set',this)">Настройки</button>
+    </div>
+    <div id="tabMod"></div>
+    <div id="tabApps" style="display:none"></div>
+    <div id="tabSet" style="display:none">
+      <div class="card" style="max-width:640px">
+        <form onsubmit="saveSettings(event)">
+          <div><label>Имя / название</label><input id="setName" value="Taysi"></div>
+          <div><label>Подпись под заголовком</label><input id="setTagline"></div>
+          <div><label>Число сделок (бейдж)</label><input id="setDeals" value="405+ сделок"></div>
+          <div><label>Текст «Обо мне»</label><textarea id="setAbout" rows="4"></textarea></div>
+          <div><label>Ссылка Telegram (полная)</label><input id="setTg" value="https://t.me/Kisvss"></div>
+          <button class="btn btn-orange" type="submit">Сохранить</button>
+          <div class="msg" id="setMsg"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const BASE = [{"r": 5, "t": "Продал быстро, получил сразу. Ни минуты лишнего ожидания.", "d": "29.08.2026"}, {"r": 5, "t": "Всё прошло спокойнее, чем ожидал. Спасибо за понятные объяснения.", "d": "28.09.2026"}, {"r": 5, "t": "Была сложная ситуация — решили за один вечер. Спасибо!", "d": "05.10.2026"}, {"r": 5, "t": "Отличный опыт, всем советую.", "d": "12.09.2026"}, {"r": 5, "t": "Обращался впервые, немного волновался — но всё прошло гладко. Спасибо!", "d": "18.11.2026"}, {"r": 5, "t": "Сработались с первого сообщения. Респект!", "d": "28.09.2026"}, {"r": 5, "t": "Продал, получил, закрыл. Вот как должны выглядеть сделки.", "d": "14.11.2026"}, {"r": 5, "t": "Ни на секунду не пожалел о выборе.", "d": "01.08.2026"}, {"r": 5, "t": "Спасибо за скорость и понятность!", "d": "11.11.2026"}, {"r": 5, "t": "Всё прошло отлично, обращусь снова.", "d": "10.09.2026"}, {"r": 5, "t": "Всё прозрачно от первого сообщения до оплаты.", "d": "26.07.2026"}, {"r": 5, "t": "Хороший, надёжный человек. Сделка без единой заминки.", "d": "02.09.2026"}, {"r": 5, "t": "Всё надёжно, оплата сразу. Советую.", "d": "24.10.2026"}, {"r": 5, "t": "Профи своего дела.", "d": "17.07.2026"}, {"r": 5, "t": "Сделка чистая, оплата моментальная.", "d": "15.11.2026"}, {"r": 5, "t": "Ни разу не пожалел, что обратился.", "d": "06.07.2026"}, {"r": 5, "t": "Работает на совесть, видно, что дорожит репутацией.", "d": "05.07.2026"}, {"r": 5, "t": "Отличная коммуникация и моментальный перевод.", "d": "13.07.2026"}, {"r": 5, "t": "Цена выше, чем предлагали в других местах. И оплата сразу.", "d": "25.10.2026"}, {"r": 5, "t": "Рекомендую от души. Всё как обещано.", "d": "15.11.2026"}, {"r": 5, "t": "Сделали всё как договаривались, цена не изменилась в процессе.", "d": "15.08.2026"}, {"r": 5, "t": "Скуп и продажа — оба раза безупречно.", "d": "08.08.2026"}, {"r": 4, "t": "Всё честно, просто в тот день был плотный график. Итогом доволен.", "d": "30.07.2026"}, {"r": 5, "t": "Надёжный и честный. Со сделкой справится даже новичок без стресса.", "d": "09.10.2026"}, {"r": 5, "t": "Перевод пришёл раньше, чем я успел договорить. Респект!", "d": "15.11.2026"}, {"r": 5, "t": "Сделка заняла минут двадцать вместе с дорогой. Супер!", "d": "29.09.2026"}, {"r": 5, "t": "Сделка в один заход. Невероятно удобно.", "d": "28.07.2026"}, {"r": 4, "t": "Приемлемо. Цена честная, срок оплаты чуть сдвинулся, но предупредили.", "d": "13.10.2026"}, {"r": 5, "t": "Адекватный и понятный человек, всё объяснил и не тянул время.", "d": "08.11.2026"}, {"r": 5, "t": "Опыт отличный, вопросов ноль.", "d": "17.07.2026"}, {"r": 5, "t": "Приятно иметь дело с адекватным человеком.", "d": "31.10.2026"}, {"r": 5, "t": "Порядочный человек. Сделку провели за час.", "d": "20.06.2026"}, {"r": 5, "t": "Быстрее, чем ожидал, и честнее, чем где-либо.", "d": "25.08.2026"}, {"r": 4, "t": "Сделка прошла нормально, единственное — немного ждал ответа вечером.", "d": "17.11.2026"}, {"r": 5, "t": "Хорошие цены и мгновенная оплата.", "d": "10.11.2026"}, {"r": 5, "t": "Всё прошло отлично, буду обращаться ещё.", "d": "31.10.2026"}, {"r": 5, "t": "Вежливость, скорость, честность — всё есть.", "d": "29.07.2026"}, {"r": 5, "t": "Топ по скорости и честности.", "d": "19.07.2026"}, {"r": 5, "t": "Держит слово, платит сразу. Редкость.", "d": "06.08.2026"}, {"r": 5, "t": "Отличная цена и моментальный перевод.", "d": "16.08.2026"}, {"r": 5, "t": "Быстрая связь, честная цена, мгновенная оплата.", "d": "13.09.2026"}, {"r": 4, "t": "Всё в порядке, рекомендую. Мелкая заминка по времени.", "d": "08.10.2026"}, {"r": 5, "t": "Оперативно, вежливо, честно. Всё что нужно.", "d": "13.06.2026"}, {"r": 5, "t": "Обмен прошёл идеально, результатом доволен.", "d": "04.09.2026"}, {"r": 5, "t": "Вежливый, пунктуальный, деньги сразу. Как и должно быть.", "d": "21.08.2026"}, {"r": 5, "t": "Всё супер, деньги сразу после проверки.", "d": "13.07.2026"}, {"r": 5, "t": "Отвечает моментально, сделку оформили за десять минут.", "d": "16.11.2026"}, {"r": 5, "t": "Оплата моментальная, всё как договаривались.", "d": "28.06.2026"}, {"r": 5, "t": "Сделка закрыта за полчаса. Рекомендую.", "d": "15.10.2026"}, {"r": 5, "t": "Продажа заняла минимум времени, оплата сразу на карту.", "d": "15.11.2026"}, {"r": 5, "t": "Отличный сервис, результатом доволен полностью.", "d": "20.09.2026"}, {"r": 5, "t": "Всё супер, проверенная сделка — так и есть.", "d": "06.07.2026"}, {"r": 5, "t": "Лучшие условия из всех, куда писал.", "d": "30.08.2026"}, {"r": 5, "t": "Рад, что нашёл именно этого человека.", "d": "18.10.2026"}, {"r": 5, "t": "Быстро, честно, без лишних разговоров.", "d": "27.06.2026"}, {"r": 5, "t": "Ничего лишнего: написал — получил ответ — закрыл вопрос.", "d": "15.10.2026"}, {"r": 4, "t": "Хороший опыт, но встречу пришлось переносить на час.", "d": "22.08.2026"}, {"r": 5, "t": "Просто, быстро, честно — формула этой сделки.", "d": "18.09.2026"}, {"r": 5, "t": "Всё честно, без обмана. Общение вежливое, объяснили каждый шаг.", "d": "21.08.2026"}, {"r": 5, "t": "Всё ок, рекомендую к сотрудничеству.", "d": "01.11.2026"}, {"r": 4, "t": "В целом доволен, цену обсуждали дольше, чем хотел, но итог честный.", "d": "10.07.2026"}, {"r": 5, "t": "Продаю без нервов, получаю сразу. То, что нужно.", "d": "03.10.2026"}, {"r": 5, "t": "Очень быстро решил мой вопрос, благодарю.", "d": "07.11.2026"}, {"r": 5, "t": "Никакого давления, всё спокойно и по делу.", "d": "08.08.2026"}, {"r": 5, "t": "Очень доволен, обращаться будем ещё.", "d": "04.07.2026"}, {"r": 4, "t": "Нормальная сделка, оплата пришла в тот же день.", "d": "20.10.2026"}, {"r": 4, "t": "Сделка прошла, всё ок, но общение чуть формальнее, чем ожидал.", "d": "20.08.2026"}, {"r": 5, "t": "Всё чётко, без нервов и ожиданий. Советую всем.", "d": "11.07.2026"}, {"r": 5, "t": "Второй раз делаем сделку — снова всё идеально.", "d": "12.07.2026"}, {"r": 5, "t": "Всё сделали правильно, без сюрпризов в последний момент.", "d": "04.09.2026"}, {"r": 5, "t": "Сделка прошла без единого вопроса. Идеально.", "d": "13.07.2026"}, {"r": 5, "t": "Всё по-честному, никого не обманул.", "d": "04.09.2026"}, {"r": 5, "t": "Деньги на карте через пять минут после встречи. Топ!", "d": "08.08.2026"}, {"r": 5, "t": "Быстро понял ситуацию и предложил лучшее решение.", "d": "04.08.2026"}, {"r": 5, "t": "Продал технику за честную цену, деньги сразу.", "d": "04.07.2026"}, {"r": 5, "t": "Скуп сверху, наценка адекватная, всё как договаривались.", "d": "06.07.2026"}, {"r": 5, "t": "Скуп адекватный, предложение выгоднее, чем в конторах.", "d": "24.08.2026"}, {"r": 4, "t": "Всё хорошо, пришлось чуть подождать оплату, но в итоге всё честно.", "d": "16.06.2026"}, {"r": 5, "t": "Лучший вариант на рынке, проверено лично.", "d": "16.10.2026"}, {"r": 5, "t": "Продаю уже третий раз — стабильно хорошо.", "d": "04.09.2026"}, {"r": 5, "t": "Всё чётко и быстро, оплата мгновенная.", "d": "11.09.2026"}, {"r": 4, "t": "Всё честно, оплата пришла с небольшой задержкой. Была первая сделка.", "d": "21.08.2026"}, {"r": 5, "t": "Всё на высшем уровне, однозначно рекомендую.", "d": "07.07.2026"}, {"r": 5, "t": "Сделка прошла быстро, деньги пришли через пару минут после передачи. Рекомендую!", "d": "22.07.2026"}, {"r": 5, "t": "Всё понравилось, особенно скорость оплаты.", "d": "27.08.2026"}, {"r": 5, "t": "Быстро, надёжно, честно. Теперь только к нему.", "d": "30.09.2026"}, {"r": 5, "t": "Лучший, с кем приходилось иметь дело. Всё чётко и по делу.", "d": "16.07.2026"}, {"r": 5, "t": "Всё прозрачно, лишних действий ноль.", "d": "02.10.2026"}, {"r": 5, "t": "Честная оценка, честная цена, честные сроки.", "d": "20.11.2026"}, {"r": 5, "t": "Профессионально и по-человечески. Редкое сочетание.", "d": "30.10.2026"}, {"r": 5, "t": "Всё чётко, оплатили сразу же.", "d": "22.08.2026"}, {"r": 5, "t": "Идеальная сделка: написал, договорились, встретились, получил деньги.", "d": "17.09.2026"}, {"r": 5, "t": "Проверенный человек, теперь пишу только ему.", "d": "26.10.2026"}, {"r": 5, "t": "Сделка прошла быстро, деньги пришли через пару минут после передачи. Рекомендую!", "d": "09.09.2026"}, {"r": 5, "t": "Всё прозрачно, никаких скрытых условий. Довольна на 100%.", "d": "22.06.2026"}, {"r": 5, "t": "Всё супер, продал и получил оплату сразу на карту.", "d": "07.10.2026"}, {"r": 5, "t": "Спасибо, всё сделал чётко и вовремя.", "d": "23.10.2026"}, {"r": 5, "t": "Всё грамотно, быстро, без лишних вопросов.", "d": "15.08.2026"}];
+const PASSWORD = "675434";
+const ls = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch(e){ return d; } };
+const save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+let custom = ls("taysi_reviews", []);
+let apps = ls("taysi_apps", []);
+let settings = ls("taysi_settings", {});
+let all = BASE.concat(custom.filter(c => c.status === "approved"));
+
+function applySettings(){
+  document.getElementById("brandName").textContent = settings.name || "Taysi";
+  document.getElementById("logoName").innerHTML = (settings.name || "Taysi") + " <span>профиль</span>";
+  document.getElementById("nameAbout").textContent = settings.name || "Taysi";
+  document.getElementById("footName").textContent = settings.name || "Taysi";
+  document.getElementById("tagline").textContent = settings.tagline || "Продаёшь — получаешь сразу. Скуп и продажа без ожиданий, обмана и лишних вопросов.";
+  document.getElementById("aboutText").textContent = settings.about || document.getElementById("aboutText").textContent;
+  document.getElementById("badgeDeals").textContent = settings.deals || "405+ сделок";
+  document.getElementById("stDeals").textContent = (settings.deals || "405+").replace(" сделок","");
+  if (settings.tg){ document.getElementById("tgLink").href = settings.tg; document.getElementById("warnText").innerHTML = "⚠️ Единственный контакт — Telegram <b>"+(settings.tg.replace("https://t.me/","@"))+"</b>. Других аккаунтов у меня нет. Не переводите деньги и не отправляйте товар, пока не убедитесь, что общаетесь именно со мной."; }
+}
+
+function renderReviews(){
+  all = BASE.concat(custom.filter(c => c.status === "approved"));
+  document.getElementById("revCount").textContent = "(" + all.length + ")";
+  document.getElementById("badgeReviews").textContent = all.length + " отзывов";
+  const track = document.getElementById("track");
+  track.innerHTML = all.map(rv => '<div class="slide"><div class="rev-card"><div class="rev-head"><span class="stars">'+"★".repeat(rv.r)+"☆".repeat(5-rv.r)+'</span><span class="verified">✔ Проверенная сделка</span><span class="rev-date">'+rv.d+'</span></div><p class="rev-text">'+rv.t+'</p></div></div>').join("");
+  const dots = document.getElementById("dots");
+  dots.innerHTML = all.map((_,i)=>'<span class="dot'+(i===0?" on":"")+'" onclick="goTo('+i+')"></span>').join("");
+  idx = 0; update();
+}
+
+let idx = 0;
+function update(){
+  const track = document.getElementById("track");
+  track.style.transform = "translateX(-" + idx*100 + "%)";
+  document.querySelectorAll(".dot").forEach((d,i)=>d.classList.toggle("on", i===idx));
+}
+function move(d){ idx = (idx + d + all.length) % all.length; update(); }
+function goTo(i){ idx = i; update(); }
+let touchX = 0;
+document.querySelector(".carousel").addEventListener("touchstart", e=>touchX=e.touches[0].clientX);
+document.querySelector(".carousel").addEventListener("touchend", e=>{ const dx=e.changedTouches[0].clientX-touchX; if(Math.abs(dx)>40) move(dx>0?-1:1); });
+
+function toggleForm(){ const f=document.getElementById("revForm"); f.style.display = f.style.display==="none"?"block":"none"; }
+function submitReview(e){
+  e.preventDefault();
+  const d = new Date(); custom.push({ts:Date.now(), r:+document.getElementById("revStars").value, t:document.getElementById("revText").value.trim(), d:d.toLocaleDateString("ru-RU"), status:"pending"});
+  save("taysi_reviews", custom);
+  document.getElementById("revForm").reset();
+  const m=document.getElementById("revMsg"); m.className="msg ok"; m.textContent="Отзыв отправлен на проверку. Появится на странице после одобрения.";
+  setTimeout(()=>m.className="msg", 4000);
+}
+
+function renderMyApps(){
+  const box = document.getElementById("myApps");
+  if (!apps.length){ box.innerHTML=""; return; }
+  box.innerHTML = "<h3 style='margin-bottom:12px'>Мои заявки</h3>" + apps.map(a=>{
+    let s = a.status==="pending" ? "<span class='status st-pend'>На рассмотрении</span>" : a.status==="approved" ? "<span class='status st-ok'>Одобрена ✔</span>" : "<span class='status st-no'>Отклонена ✕</span>";
+    const r = a.reason ? "<div class='reason'>Причина: "+a.reason+"</div>" : "";
+    return "<div class='app-item'><b>"+a.dir+"</b> — "+s+"<div class='reason'>"+a.desc+"</div>"+r+"</div>";
+  }).join("");
+}
+function submitApp(e){
+  e.preventDefault();
+  apps.push({name:document.getElementById("apName").value.trim(), tg:document.getElementById("apTg").value.trim(), dir:document.getElementById("apDir").value, desc:document.getElementById("apDesc").value.trim(), status:"pending", reason:"", ts:Date.now()});
+  save("taysi_apps", apps);
+  document.getElementById("appForm").reset();
+  const m=document.getElementById("apMsg"); m.className="msg ok"; m.textContent="Заявка отправлена. Ответ появится в блоке «Мои заявки».";
+  setTimeout(()=>m.className="msg", 4000);
+  renderMyApps();
+}
+
+function openAdmin(){
+  const p = prompt("Введите пароль:");
+  if (p === PASSWORD){ document.getElementById("admin").classList.add("open"); renderMod(); renderApps(); fillSettings(); }
+  else if (p !== null) alert("Неверный пароль");
+}
+function closeAdmin(){ document.getElementById("admin").classList.remove("open"); }
+function showTab(id, btn){
+  ["mod","apps","set"].forEach(t=>document.getElementById("tab"+t[0].toUpperCase()+t.slice(1)).style.display = t===id?"block":"none");
+  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("on")); btn.classList.add("on");
+}
+function renderMod(){
+  const pend = custom.filter(c=>c.status==="pending");
+  const box = document.getElementById("tabMod");
+  box.innerHTML = "<div class='card'><h3 style='margin-bottom:14px'>Новые отзывы ("+pend.length+")</h3>" + (pend.length? pend.map((c)=>{
+    const i = custom.indexOf(c);
+    return "<div class='app-item'><span class='stars'>"+"★".repeat(c.r)+"☆".repeat(5-c.r)+"</span> <p class='rev-text'>"+c.t+"</p><div style='margin-top:10px;display:flex;gap:10px'><button class='btn btn-teal' onclick='modReview("+i+",1)'>Одобрить</button><button class='btn btn-ghost' onclick='modReview("+i+",0)'>Удалить</button></div></div>";
+  }).join("") : "<p class='lead'>Новых отзывов нет.</p>") + "</div>";
+}
+function modReview(i, ok){
+  if (ok) custom[i].status="approved"; else custom.splice(i,1);
+  save("taysi_reviews", custom); renderMod(); renderReviews();
+}
+function renderApps(){
+  const box = document.getElementById("tabApps");
+  box.innerHTML = "<div class='card'><h3 style='margin-bottom:14px'>Заявки на сотрудничество ("+apps.length+")</h3>" + (apps.length? apps.map((a)=>{
+    const i = apps.indexOf(a);
+    let s = a.status==="pending" ? "<span class='status st-pend'>На рассмотрении</span>" : a.status==="approved" ? "<span class='status st-ok'>Одобрена</span>" : "<span class='status st-no'>Отклонена: "+a.reason+"</span>";
+    return "<div class='app-item'><b>"+a.name+"</b> · "+a.tg+" · "+a.dir+"<div class='reason'>"+a.desc+"</div><div style='margin-top:8px'>"+s+"</div>" + (a.status==="pending" ? "<div style='margin-top:10px;display:flex;gap:10px'><button class='btn btn-teal' onclick='decideApp("+i+",true)'>Одобрить</button><button class='btn btn-ghost' onclick='decideApp("+i+",false)'>Отклонить</button></div>" : "") + "</div>";
+  }).join("") : "<p class='lead'>Заявок пока нет.</p>") + "</div>";
+}
+function decideApp(i, ok){
+  const reason = ok ? "" : (prompt("Причина отклонения (увидит заявитель):") || "");
+  if (!ok && !reason) return;
+  apps[i].status = ok ? "approved" : "rejected"; apps[i].reason = reason;
+  save("taysi_apps", apps); renderApps(); renderMyApps();
+}
+function fillSettings(){
+  document.getElementById("setName").value = settings.name || "Taysi";
+  document.getElementById("setTagline").value = settings.tagline || "";
+  document.getElementById("setDeals").value = settings.deals || "405+ сделок";
+  document.getElementById("setAbout").value = settings.about || document.getElementById("aboutText").textContent;
+  document.getElementById("setTg").value = settings.tg || "https://t.me/Kisvss";
+}
+function saveSettings(e){
+  e.preventDefault();
+  settings = {name:document.getElementById("setName").value.trim(), tagline:document.getElementById("setTagline").value.trim(), deals:document.getElementById("setDeals").value.trim(), about:document.getElementById("setAbout").value.trim(), tg:document.getElementById("setTg").value.trim()};
+  save("taysi_settings", settings); applySettings(); renderReviews();
+  const m=document.getElementById("setMsg"); m.className="msg ok"; m.textContent="Сохранено ✔"; setTimeout(()=>m.className="msg", 3000);
+}
+
+applySettings(); renderReviews(); renderMyApps();
+</script>
+</body>
+</html>
